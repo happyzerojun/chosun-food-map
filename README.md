@@ -1,4 +1,5 @@
 <div align="center">
+  <img width="160" height="160" alt="조대 후문 맛집지도" src="images/logo.png" />
   <h1>조대 후문 맛집지도</h1>
   <p><strong>조선대 후문 가성비 맛집을 지도에서 보고, 가격과 태그로 고르는 맛집 서비스입니다.</strong></p>
   <p>지도 핀에 대표 가격이 바로 보이고, 가입 없이 닉네임과 4자리 비밀번호만으로 리뷰를 남겨요.<br/>
@@ -14,6 +15,23 @@
 | **Backend** | ![Vercel](https://img.shields.io/badge/Vercel_Serverless-000000?style=flat&logo=vercel&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white) |
 | **Database** | ![Supabase](https://img.shields.io/badge/Supabase_PostgreSQL-3ECF8E?style=flat&logo=supabase&logoColor=white) |
 
+## 화면
+
+> 지도와 맛집 데이터는 실제 서비스 코드를 로컬에서 띄워 찍은 화면이에요.
+
+<table>
+  <tr>
+    <td align="center"><img src="images/screens/main.png" width="440" alt="메인 지도"/><br/><sub>지도 핀에 대표 가격과 별점, 왼쪽에 인기 맛집과 목록</sub></td>
+    <td align="center"><img src="images/screens/detail.png" width="440" alt="상세"/><br/><sub>목록이나 핀을 누르면 상세 패널</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/screens/sort.png" width="440" alt="가격순 정렬"/><br/><sub>카테고리와 가격 낮은순 정렬</sub></td>
+    <td align="center"><img src="images/screens/review.png" width="440" alt="리뷰 작성"/><br/><sub>닉네임과 태그로 쓰는 익명 리뷰</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="images/screens/mobile.png" width="260" alt="모바일"/><br/><sub>모바일 화면: 지도 아래 목록을 끌어올려 보는 구조</sub></td>
+  </tr>
+</table>
 ## 주요 기능
 
 ### 1. 지도와 목록
