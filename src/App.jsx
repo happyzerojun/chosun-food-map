@@ -45,7 +45,6 @@ function KakaoMapView({ onReady }) {
     fetchRestaurants()
   }, [])
 
-  // 🚀 트렌드: 조회수(visit_count) 기준 인기 맛집 추출
   const popularRestaurants = useMemo(() => {
     return [...restaurantsData]
       .sort((a, b) => (b.visit_count || 0) - (a.visit_count || 0))
@@ -75,22 +74,14 @@ function KakaoMapView({ onReady }) {
     [selectedId, restaurantsData]
   )
 
-// 🚀 맛집 클릭 시 방문수 증가 로직 (어뷰징 방어막 적용)
   const handleSelectRestaurant = async (id) => {
     setSelectedId(id)
-
-    // 하루 기준 플래그 생성 (예: view_lock_2023-10-25)
     const todayStr = new Date().toISOString().split('T')[0];
     const viewLockKey = `view_lock_${id}_${todayStr}`;
-
-    // 오늘 이미 클릭한 기록이 있다면 API 호출 안 함 (방어막)
-    if (localStorage.getItem(viewLockKey)) {
-       return;
-    }
+    if (localStorage.getItem(viewLockKey)) return;
 
     try {
       await supabase.rpc('increment_visit_count', { restaurant_id: id })
-      // 성공 시 방어막 세팅
       localStorage.setItem(viewLockKey, 'true');
     } catch (err) {
       console.error('조회수 업데이트 실패:', err)
@@ -148,7 +139,6 @@ function KakaoMapView({ onReady }) {
             ))}
           </div>
 
-          {/* 🚀 정렬 옵션 복구 */}
           <div className="mt-2 flex justify-end">
             <select className="bg-transparent text-[10px] md:text-[11px] font-bold text-slate-400 outline-none cursor-pointer" value={sortBy} onChange={(e)=>setSortBy(e.target.value)}>
               <option value="default">기본 정렬</option>
@@ -158,7 +148,6 @@ function KakaoMapView({ onReady }) {
           </div>
         </div>
 
-        {/* 🚀 목록 디자인 복구 (카테고리, 별점 추가) */}
         <ul className="flex-1 overflow-y-auto p-3 space-y-2 custom-scrollbar bg-slate-50/50">
           {filteredAndSortedData.map(r => (
             <li
@@ -181,6 +170,18 @@ function KakaoMapView({ onReady }) {
             </li>
           ))}
         </ul>
+
+        {/* 🚀 추가된 피드백 버튼 영역 */}
+        <div className="p-4 border-t border-slate-100 bg-white flex flex-col gap-2 flex-shrink-0">
+          <a
+            href="https://naver.me/GKIz5iwO"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="feedback-btn"
+          >
+            <span>💡</span> 개발자에게 의견 보내기
+          </a>
+        </div>
       </div>
 
       <div className={`flex-1 relative transition-all duration-300 ${isExpanded ? 'h-[15vh]' : 'h-[62vh]'} md:h-full order-1 md:order-2`}>
@@ -194,7 +195,6 @@ function KakaoMapView({ onReady }) {
                     onClick={() => handleSelectRestaurant(r.id)}
                     className={`flex flex-col items-center transition-all duration-200 ${isHighlighted ? 'scale-110' : 'scale-100'} ${getVisualOffset(r.id)}`}
                   >
-                    {/* 🚀 마커 내 가게 이름, 가격, 별점 디자인 복구 */}
                     <div className={`rounded-xl border px-3 py-1.5 shadow-xl transition-colors ${isHighlighted ? 'bg-violet-600 border-violet-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
                       <div className="flex items-center justify-center gap-1.5">
                         <span className="text-[10px] font-black">{r.representative_price}</span>
@@ -215,7 +215,6 @@ function KakaoMapView({ onReady }) {
           </MarkerClusterer>
         </Map>
 
-        {/* 🚀 상세 정보 패널 및 리뷰 기능 복구 */}
         {selected && (
           <div className="absolute bottom-0 left-0 right-0 md:top-4 md:right-4 md:left-auto md:bottom-auto z-[10001] p-3 md:p-0 pointer-events-none">
             <div className="pointer-events-auto w-full md:w-[380px] bg-white rounded-t-2xl md:rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[58vh] md:max-h-[85vh] animate-in slide-in-from-bottom-10 duration-300">
@@ -235,12 +234,9 @@ function KakaoMapView({ onReady }) {
                   <p className="text-[12px] md:text-sm text-slate-600 mt-2 leading-relaxed break-keep">{selected.note}</p>
                   <div className="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-100 text-[11px] text-slate-500 font-medium">{selected.address}</div>
                 </div>
-
-                {/* 리뷰 컴포넌트 추가 */}
                 <div className="px-5 pb-5">
                   <RestaurantReviews restaurantId={selected.id} restaurantName={selected.name} />
                 </div>
-
               </div>
             </div>
           </div>

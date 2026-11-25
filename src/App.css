@@ -207,4 +207,9 @@
   .tag-chip {
     @apply rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600;
   }
+
+  /* 사이드바 하단 버튼 스타일 추가 */
+  .feedback-btn {
+    @apply w-full py-3 bg-slate-50 hover:bg-violet-50 border border-slate-100 hover:border-violet-100 rounded-xl text-[11px] font-bold text-slate-500 hover:text-violet-600 transition-all flex items-center justify-center gap-1.5;
+  }
 }
