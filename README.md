@@ -1,3 +1,5 @@
+<p align="center"><img width="160" height="160" alt="조대 후문 맛집지도" src="images/logo.png" /></p>
+
 # 🍽️ 조대 후문 가성비 맛집 지도 (Chosun Food Map)
 
 > 조선대학교 후문 가성비 식당을 **지도 위에서 가격·별점으로 한눈에 비교**하고, 로그인 없이 익명 리뷰를 남길 수 있는 웹 서비스
@@ -16,6 +18,24 @@
 | 성과 | 학우들의 실제 불편을 해결한 서비스로 **광주일보 인터뷰 보도** |
 
 ---
+
+## 화면
+
+> 지도와 맛집 데이터는 실제 서비스 코드를 로컬에서 띄워 찍은 화면이에요.
+
+<table>
+  <tr>
+    <td align="center"><img src="images/screens/main.png" width="440" alt="메인 지도"/><br/><sub>지도 핀에 대표 가격과 별점, 왼쪽에 인기 맛집과 목록</sub></td>
+    <td align="center"><img src="images/screens/detail.png" width="440" alt="상세"/><br/><sub>목록이나 핀을 누르면 상세 패널</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/screens/sort.png" width="440" alt="가격순 정렬"/><br/><sub>카테고리와 가격 낮은순 정렬</sub></td>
+    <td align="center"><img src="images/screens/review.png" width="440" alt="리뷰 작성"/><br/><sub>닉네임과 태그로 쓰는 익명 리뷰</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="images/screens/mobile.png" width="260" alt="모바일"/><br/><sub>모바일 화면: 지도 아래 목록을 끌어올려 보는 구조</sub></td>
+  </tr>
+</table>
 
 ## 📖 왜 만들었나
 
