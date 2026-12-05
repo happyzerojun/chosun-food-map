@@ -2,6 +2,8 @@
 
 # 🍽️ 조대 후문 가성비 맛집 지도 (Chosun Food Map)
 
+[![CI](https://github.com/happyzerojun/chosun-food-map/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/happyzerojun/chosun-food-map/actions/workflows/ci.yml)
+
 > 조선대학교 후문 가성비 식당을 **지도 위에서 가격·별점으로 한눈에 비교**하고, 로그인 없이 익명 리뷰를 남길 수 있는 웹 서비스
 
 [![광주일보 보도](https://img.shields.io/badge/광주일보-인터뷰_보도-blue.svg)](http://kwangju.co.kr/article.php?aid=1779183000799171028)
