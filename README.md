@@ -25,6 +25,18 @@
 
 > 지도와 맛집 데이터는 실제 서비스 코드를 로컬에서 띄워 찍은 화면이에요.
 
+**▶ 내레이션 시연 영상 (42초, 목소리·배경음 포함)** 배포본에서 보기만 하며 녹화: 인기 1위 → 햄버거 카테고리 → 가격 낮은순 → 가게 상세
+
+https://github.com/user-attachments/assets/99c105e3-dfc3-48aa-87e9-71694293d4c9
+
+<sub>재생이 안 되면 [영상 파일](docs/demo/narrated.mp4)을 열어 주세요.</sub>
+
+<details><summary>GIF로 보기</summary>
+
+![시연 GIF](docs/demo/demo.gif)
+
+</details>
+
 <table>
   <tr>
     <td align="center"><img src="images/screens/main.png" width="440" alt="메인 지도"/><br/><sub>지도 핀에 대표 가격과 별점, 왼쪽에 인기 맛집과 목록</sub></td>
